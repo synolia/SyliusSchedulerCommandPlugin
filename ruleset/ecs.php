@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use PhpCsFixer\Fixer\ClassNotation\OrderedClassElementsFixer;
 use PhpCsFixer\Fixer\Operator\BinaryOperatorSpacesFixer;
+use PhpCsFixer\Fixer\Phpdoc\PhpdocTagTypeFixer;
 use SlevomatCodingStandard\Sniffs\Classes\RequireMultiLineMethodSignatureSniff;
 use Symplify\EasyCodingStandard\Config\ECSConfig;
 
@@ -19,6 +20,9 @@ return static function (ECSConfig $ecsConfig): void {
         OrderedClassElementsFixer::class,
         BinaryOperatorSpacesFixer::class,
     ]);
+
+    // Keep the {@inheritdoc} inline tags as they are
+    $ecsConfig->skip([PhpdocTagTypeFixer::class]);
 
     /** @phpstan-ignore-next-line  */
     $ecsConfig->rule(RequireMultiLineMethodSignatureSniff::class);
