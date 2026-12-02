@@ -10,7 +10,7 @@
     "description": "Scheduler Command Plugin.",
     "license": "MIT",
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "ext-intl": "*",
         "ext-json": "*",
         "dragonmantank/cron-expression": "^3.4",
