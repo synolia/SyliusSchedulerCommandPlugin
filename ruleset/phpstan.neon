@@ -10,7 +10,6 @@ parameters:
     bootstrapFiles:
         - ../vendor/autoload.php
     excludePaths:
-        - ../bin
         - ../tests
     ignoreErrors:
         - identifier: missingType.iterableValue
