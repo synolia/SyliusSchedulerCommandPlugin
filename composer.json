@@ -86,14 +86,21 @@
             "@phpstan",
             "@phpunit"
         ],
-        "post-install-cmd": [
-            "php bin/create_node_symlink.php"
+        "test-application:install": [
+            "@test-application:database",
+            "@test-application:front"
         ],
-        "post-update-cmd": [
-            "php bin/create_node_symlink.php"
+        "test-application:database": [
+            "vendor/bin/console doctrine:database:drop --if-exists --force -n",
+            "vendor/bin/console doctrine:database:create -n",
+            "vendor/bin/console doctrine:migrations:migrate -n",
+            "vendor/bin/console sylius:fixtures:load -n"
         ],
-        "post-create-project-cmd": [
-            "php bin/create_node_symlink.php"
+        "test-application:front": [
+            "Composer\\Config::disableProcessTimeout",
+            "yarn --cwd vendor/sylius/test-application install",
+            "yarn --cwd vendor/sylius/test-application build",
+            "vendor/bin/console assets:install -n vendor/sylius/test-application/public"
         ]
     },
     "extra": {

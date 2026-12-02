@@ -3,7 +3,6 @@ name: Install & Test
     push:
         branches:
             - main
-            - master
         paths-ignore:
             - '**.md'
     pull_request:
@@ -74,7 +73,7 @@ jobs:
             -
                 name: 'Yarn - Get cache directory'
                 id: yarn-cache
-                run: 'echo "dir=$(yarn cache dir 2>/dev/null || npx --yes yarn@1.22.22 cache dir)" >> "$GITHUB_OUTPUT"'
+                run: 'echo "dir=$(yarn cache dir)" >> "$GITHUB_OUTPUT"'
             -
                 name: 'Yarn - Set Cache'
                 uses: actions/cache@v6

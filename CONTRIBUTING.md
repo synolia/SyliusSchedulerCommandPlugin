@@ -25,6 +25,11 @@ e.g. `SYLIUS_VERSION=2.2.0 SYMFONY_VERSION=7.4`. Symfony 8 (YY=8.1) requires XX=
 It installs Composer dependencies and the frontend assets of the test application,
 then creates the database, runs the migrations and loads the fixtures (`test` environment by default).
 
+The frontend assets of the test application are built with Yarn 1 (classic): Yarn 2+ is not supported.
+
+Without `make`, run `composer install`, then `composer test-application:install`
+(database and frontend assets, in the `dev` environment unless `APP_ENV` is set, e.g. `APP_ENV=test composer test-application:install`).
+
 To reset test environment:
 ```bash
 $ make reset

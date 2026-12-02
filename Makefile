@@ -1,19 +1,13 @@
 .DEFAULT_GOAL := help
 SHELL=/bin/bash
 COMPOSER_BIN=composer
-TEST_APP_DIR=vendor/sylius/test-application
 APP_ENV ?= test
 CONSOLE=vendor/bin/console -e $(APP_ENV)
-# sylius/test-application frontend requires Yarn classic (1.x): Yarn Berry (PnP, strict peer dependencies) fails to build it
-YARN_BIN ?= $(shell yarn --version 2>/dev/null | grep -q '^1\.' && echo yarn || echo npx --yes yarn@1.22.22)
-YARN=$(YARN_BIN) --cwd $(TEST_APP_DIR)
 
 # Leave empty to install the latest versions allowed by composer.json (local development).
 # Set them to restrict the versions (CI), e.g. `make install SYLIUS_VERSION=2.3.0 SYMFONY_VERSION=8.1`.
 SYLIUS_VERSION ?=
 SYMFONY_VERSION ?=
-# Fixtures suite loaded by `make install` (empty: the "default" suite)
-FIXTURES_SUITE ?=
 
 ###
 ### DEVELOPMENT
@@ -60,19 +54,13 @@ endif
 	$(COMPOSER_BIN) update --no-progress -n
 .PHONY: dependencies
 
+# The frontend and database steps are composer scripts, so that the test application can also be installed without make
 frontend:
-	php bin/create_node_symlink.php
-	$(YARN) install
-	$(YARN) build
-	# Explicit target: without it, a "public/" folder at the plugin root (bundle assets) would be used as target
-	$(CONSOLE) assets:install $(TEST_APP_DIR)/public
+	APP_ENV=$(APP_ENV) $(COMPOSER_BIN) run-script test-application:front
 .PHONY: frontend
 
 database:
-	$(CONSOLE) doctrine:database:drop --if-exists --force
-	$(CONSOLE) doctrine:database:create
-	$(CONSOLE) doctrine:migrations:migrate -n
-	$(CONSOLE) sylius:fixtures:load -n $(FIXTURES_SUITE)
+	APP_ENV=$(APP_ENV) $(COMPOSER_BIN) run-script test-application:database
 .PHONY: database
 
 help: SHELL=/bin/bash
