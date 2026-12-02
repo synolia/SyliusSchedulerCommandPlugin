@@ -8,7 +8,6 @@
 
 /.phpunit.result.cache
 /phpunit.xml
-/phpspec.yml
 
 /tests/TestApplication/.env.local
 /tests/TestApplication/.env.*.local
