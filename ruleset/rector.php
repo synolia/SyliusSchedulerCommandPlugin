@@ -11,7 +11,7 @@ return RectorConfig::configure()
         dirname(__DIR__) . '/tests/PHPUnit',
     ])
     ->withPHPStanConfigs([__DIR__ . '/phpstan.neon'])
-    ->withPhpSets(php82: true)
+    ->withPhpSets(php83: true)
     ->withAttributesSets(symfony: true, doctrine: true)
     ->withPreparedSets(
         deadCode: true,
