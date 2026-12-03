@@ -98,7 +98,6 @@
             "vendor/bin/console sylius:fixtures:load -n"
         ],
         "test-application:front": [
-            "Composer\\Config::disableProcessTimeout",
             "yarn --cwd vendor/sylius/test-application install",
             "yarn --cwd vendor/sylius/test-application build",
             "vendor/bin/console assets:install -n vendor/sylius/test-application/public"
