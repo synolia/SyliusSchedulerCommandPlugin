@@ -58,6 +58,7 @@
     },
     "autoload-dev": {
         "psr-4": {
+            "Tests\\Synolia\\SyliusSchedulerCommandPlugin\\TestApplication\\": "tests/TestApplication/src/",
             "Tests\\Synolia\\SyliusSchedulerCommandPlugin\\": "tests/"
         }
     },
