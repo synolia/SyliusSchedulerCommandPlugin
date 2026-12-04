@@ -37,7 +37,7 @@ final class EmptyLogsController extends AbstractController
             }
         }
 
-        $this->addFlash('success', $this->translator->trans('sylius.ui.scheduled_command.bulk_empty_logs'));
+        $this->addFlash('success', $this->translator->trans('synolia.ui.scheduled_command.bulk_empty_logs'));
 
         return $this->redirectToRoute(
             'synolia_admin_command_index',

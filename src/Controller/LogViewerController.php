@@ -70,7 +70,7 @@ final class LogViewerController extends AbstractController
             null === $scheduledCommand ||
             null === $scheduledCommand->getLogFile()
         ) {
-            $this->addFlash('error', $this->translator->trans('sylius.ui.does_not_exists_or_missing_log_file'));
+            $this->addFlash('error', $this->translator->trans('synolia.ui.does_not_exists_or_missing_log_file'));
 
             return $this->redirectToRoute('synolia_admin_command_index');
         }
