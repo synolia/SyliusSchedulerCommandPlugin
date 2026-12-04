@@ -1,0 +1,24 @@
+name: CI
+'on':
+    push:
+        branches:
+            - main
+        paths-ignore:
+            - '**.md'
+    pull_request:
+        paths-ignore:
+            - '**.md'
+concurrency:
+    group: '${{ github.workflow }}-${{ github.event_name == ''pull_request'' && github.run_id || github.ref }}'
+    cancel-in-progress: true
+permissions:
+    contents: read
+jobs:
+    analysis:
+        uses: synolia/sylius-plugin-ci/.github/workflows/analysis.yaml@v1
+        permissions:
+            contents: read
+            # GrumPHP report posted as a pull request comment
+            pull-requests: write
+    sylius:
+        uses: synolia/sylius-plugin-ci/.github/workflows/sylius.yaml@v1
