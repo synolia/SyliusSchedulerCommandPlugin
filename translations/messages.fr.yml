@@ -22,6 +22,11 @@ synolia:
         new_scheduled_command: Créer une commande planifiée immédiate
         new_command: Créer une commande planifiée
         launch_a_command: Lancer une commande
+        log_file_undefined: La commande planifiée n'a pas de fichier de log défini.
+        no_log_file_found: Aucun fichier de log trouvé.
+        error_emptying_log_file: Une erreur est survenue en vidant le fichier de log.
+        log_file_successfully_emptied: Le fichier de log a bien été vidé.
+        scheduled_command_not_exists: La commande planifiée n'existe pas.
         live_view: Voir en direct
         download: Télécharger
         live_view_of_scheduled_command: 'Vue en direct de la commande "%scheduledCommandName%"'

@@ -74,6 +74,7 @@ final class EmptyLogsControllerTest extends KernelTestCase
         self::assertInstanceOf(Response::class, $response);
         self::assertTrue($response->isRedirect());
         self::assertSame('', \file_get_contents($this->logFilePath));
+        self::assertSame(['The log files have been emptied.'], $request->getSession()->getFlashBag()->get('success'));
     }
 
     public static function methodProvider(): iterable

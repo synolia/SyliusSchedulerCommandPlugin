@@ -25,20 +25,20 @@ final class CleanLogAction extends AbstractController
         $scheduleCommand = $commandRepository->find($command);
 
         if (null === $scheduleCommand) {
-            $this->addFlash('error', $translator->trans('sylius.ui.scheduled_command_not_exists'));
+            $this->addFlash('error', $translator->trans('synolia.ui.scheduled_command_not_exists'));
 
             return $this->redirectToGrid();
         }
 
         if (null === $scheduleCommand->getLogFile()) {
-            $this->addFlash('error', $translator->trans('sylius.ui.log_file_undefined'));
+            $this->addFlash('error', $translator->trans('synolia.ui.log_file_undefined'));
 
             return $this->redirectToGrid();
         }
 
         $filePath = $logsDir . \DIRECTORY_SEPARATOR . $scheduleCommand->getLogFile();
         if (!\file_exists($filePath)) {
-            $this->addFlash('error', $translator->trans('sylius.ui.no_log_file_found'));
+            $this->addFlash('error', $translator->trans('synolia.ui.no_log_file_found'));
 
             return $this->redirectToGrid();
         }
@@ -46,10 +46,10 @@ final class CleanLogAction extends AbstractController
         try {
             file_put_contents($filePath, '');
         } catch (\Throwable) {
-            $this->addFlash('error', $translator->trans('sylius.ui.error_emptying_log_file'));
+            $this->addFlash('error', $translator->trans('synolia.ui.error_emptying_log_file'));
         }
 
-        $this->addFlash('success', $translator->trans('sylius.ui.log_file_successfully_emptied'));
+        $this->addFlash('success', $translator->trans('synolia.ui.log_file_successfully_emptied'));
 
         return $this->redirectToGrid();
     }
