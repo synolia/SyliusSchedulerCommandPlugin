@@ -1,44 +1,67 @@
 .DEFAULT_GOAL := help
 SHELL=/bin/bash
-COMPOSER_ROOT=composer
-CONSOLE=vendor/bin/console
-COMPOSER=composer
-SYLIUS_VERSION=2.2.0
-SYMFONY_VERSION=6.4
-PLUGIN_NAME=synolia/sylius-scheduler-command-plugin
+COMPOSER_BIN=composer
+APP_ENV ?= test
+CONSOLE=vendor/bin/console -e $(APP_ENV)
+
+# Leave empty to install the latest versions allowed by composer.json (local development).
+# Set them to restrict the versions (CI), e.g. `make install SYLIUS_VERSION=2.3.0 SYMFONY_VERSION=8.1`.
+SYLIUS_VERSION ?=
+SYMFONY_VERSION ?=
 
 ###
 ### DEVELOPMENT
 ### ¯¯¯¯¯¯¯¯¯¯¯
 
-install: sylius ## Install all dependencies with [SYLIUS_VERSION=2.2.0] [SYMFONY_VERSION=6.4]
+install: dependencies frontend database ## Install Plugin with Sylius Test Application [SYLIUS_VERSION=2.3.0] [SYMFONY_VERSION=8.1]
+	$(CONSOLE) cache:clear
 .PHONY: install
 
-reset: ## Remove dependencies
-	${CONSOLE} doctrine:database:drop --force --if-exists || true
-	rm -rf vendor
+reset: ## Remove dependencies and database
+ifneq ("$(wildcard vendor/bin/console)","")
+	$(CONSOLE) doctrine:database:drop --force --if-exists || true
+endif
+	rm -rf var/ vendor/ node_modules composer.lock
 .PHONY: reset
 
-phpunit: ## Run PHPUnit tests
-	./vendor/bin/phpunit --testdox
+phpunit: ## Run PHPUnit
+	vendor/bin/phpunit
 .PHONY: phpunit
+
+serve: ## Start the Symfony local web server (Sylius Test Application) [APP_ENV=test]
+	APP_ENV=$(APP_ENV) symfony server:start -d
+.PHONY: serve
+
+grumphp: ## Run GrumPHP
+	vendor/bin/grumphp run
+.PHONY: grumphp
 
 ###
 ### OTHER
 ### ¯¯¯¯¯¯
 
-sylius: install-sylius
-.PHONY: sylius
+dependencies:
+ifneq ($(SYLIUS_VERSION),)
+	$(COMPOSER_BIN) require --no-update --no-scripts sylius/sylius:"~$(SYLIUS_VERSION)"
+	$(COMPOSER_BIN) require --dev --no-update --no-scripts sylius/test-application:"~$(SYLIUS_VERSION)@alpha"
+endif
+ifneq ($(SYMFONY_VERSION),)
+	# extra.symfony.require is only applied by Symfony Flex when it is loaded before the dependency resolution
+	$(COMPOSER_BIN) global show symfony/flex > /dev/null 2>&1 || ($(COMPOSER_BIN) global config --no-plugins allow-plugins.symfony/flex true && $(COMPOSER_BIN) global require --no-progress --no-scripts --no-plugins symfony/flex)
+	# Pin the minor version: "~8.0" would also allow 8.1
+	$(COMPOSER_BIN) config extra.symfony.require "$(SYMFONY_VERSION).*"
+endif
+	$(COMPOSER_BIN) update --no-progress -n
+.PHONY: dependencies
 
-install-sylius:
-	@echo "Installing Sylius ${SYLIUS_VERSION} using TestApplication"
-	${COMPOSER} config extra.symfony.require "^${SYMFONY_VERSION}"
-	${COMPOSER} install
-	${COMPOSER} require --dev sylius/test-application:"~${SYLIUS_VERSION}@alpha" -n -W # TODO: Remove alpha when stable
-	${COMPOSER} test-application:install
+# The frontend and database steps are composer scripts, so that the test application can also be installed without make
+frontend:
+	APP_ENV=$(APP_ENV) $(COMPOSER_BIN) run-script test-application:front
+.PHONY: frontend
 
-grumphp: ## Run GrumPHP
-	vendor/bin/grumphp run
+database:
+	APP_ENV=$(APP_ENV) $(COMPOSER_BIN) run-script test-application:database
+.PHONY: database
 
 help: SHELL=/bin/bash
 help: ## Display this help

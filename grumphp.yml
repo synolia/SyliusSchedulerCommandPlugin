@@ -8,10 +8,9 @@ grumphp:
         jsonlint:
             detect_key_conflicts: true
         phplint:
-            exclude: ['vendor', 'tests/Application/*']
+            exclude: ['vendor', 'var']
             triggered_by: ['php']
-        phpmd:
-            exclude: ['migrations']
+        phpmd3:
             ruleset: ['ruleset/.php_md.xml']
         phpstan:
             level: ~
@@ -23,10 +22,12 @@ grumphp:
             config: 'ruleset/ecs.php'
             no-progress-bar: true
         twigcs:
-            path: 'src/'
+            path: 'templates/'
             severity: error
+        phpmnd:
+            directory: src
         phpcs:
-            standard: "ruleset"
+            standard: 'ruleset'
             warning_severity: 0
             whitelist_patterns:
                 - 'src'
